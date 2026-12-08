@@ -1,3 +1,5 @@
+# Comment this when pushing new themes. This is here to prevent accidental propagation of html being enabled, and so on
+.vscode/
 
 *.html
 *.pdf

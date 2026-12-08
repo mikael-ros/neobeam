@@ -230,8 +230,7 @@ footer > * {
     height: 100%;
     line-height: var(--height);
     flex: 1; /* Share space evenly */
-    
-    padding: var(--_radius);
+
     text-align: center;
     font-weight: initial; /* Reset weight */
     
@@ -239,6 +238,9 @@ footer > * {
     
     border-radius: 0 var(--radius) var(--radius) 0;
     padding: 0 var(--text-padding);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 
     /* Reset indent-based spacing from the footer rule above */
     text-indent: 0;
@@ -250,7 +252,7 @@ footer > * {
 footer > *:nth-child(n+2) {
     /* Compensate for radius */
     margin-left: calc(-2 * var(--radius-space));
-    padding-left: calc(var(--text-padding) + var(--radius-space));
+    padding-left: calc(2*var(--text-padding) + 2*var(--radius-space));
 }
 
 /* First field */
@@ -315,6 +317,12 @@ section.title blockquote {
     color: var(--text-color-lightest);
 }
 
+section.title footer > *:last-child {
+    /* Switch padding around so theres no gap but sizes match! */
+    padding-right: calc(var(--text-padding) + var(--radius-space));
+    padding-left: calc(var(--pagination-space));
+}
+
 
 /*-----------------------------------------------------------*/
 /********/
@@ -337,6 +345,7 @@ img[alt*="logo"] {
 
     width: var(--logo-size-medium);
     object-fit: contain;
+    border-radius: 0;
     
     opacity: 0.5;
 }
